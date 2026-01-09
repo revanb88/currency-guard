@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+
+# local data/artifacts
+data/
+artifacts/
+runs/
+
+# notebooks
+.ipynb_checkpoints/
+

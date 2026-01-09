@@ -1,0 +1,11 @@
+project:
+  name: currency-guard
+
+paths:
+  data_dir: data
+  synth_dir: data/synth
+  artifacts_dir: artifacts
+
+logging:
+  level: INFO
+

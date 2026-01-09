@@ -1,0 +1,12 @@
+defaults:
+  - base.yaml
+
+inference:
+  use_onnx_if_available: true
+  denom_model:
+    onnx_path: artifacts/denom_pipeline.onnx
+    joblib_path: artifacts/denom_pipeline.pkl
+  counterfeit_model:
+    onnx_path: artifacts/counterfeit_pipeline.onnx
+    joblib_path: artifacts/counterfeit_pipeline.pkl
+

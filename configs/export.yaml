@@ -1,0 +1,11 @@
+defaults:
+  - base.yaml
+
+export:
+  input_joblib:
+    denom_pipeline: artifacts/denom_pipeline.pkl
+    counterfeit_pipeline: artifacts/counterfeit_pipeline.pkl
+  output_onnx:
+    denom_pipeline: artifacts/denom_pipeline.onnx
+    counterfeit_pipeline: artifacts/counterfeit_pipeline.onnx
+

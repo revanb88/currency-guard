@@ -1,0 +1,7 @@
+Add export utilities:
+- PyTorch -> ONNX export script
+- ONNX simplification notes (if needed)
+- TFLite conversion guide (document steps + placeholder script)
+- CoreML conversion guide (document steps)
+
+Ensure exported artifacts are versioned and include model card metadata JSON.

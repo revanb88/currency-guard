@@ -1,0 +1,23 @@
+{
+  "auroc": 1.0,
+  "pr_auc": 0.9919,
+  "fpr_at_tpr": {
+    "0.9": 0.0,
+    "0.95": 0.0,
+    "0.99": 0.0
+  },
+  "tpr_at_fpr": {
+    "0.01": 1.0,
+    "0.05": 1.0,
+    "0.1": 1.0
+  },
+  "ece": 0.0,
+  "brier_score": 0.0,
+  "optimal_threshold": 1.0,
+  "accuracy_at_threshold": 1.0,
+  "precision_at_threshold": 1.0,
+  "recall_at_threshold": 1.0,
+  "f1_at_threshold": 1.0,
+  "num_positive": 43,
+  "num_negative": 157
+}

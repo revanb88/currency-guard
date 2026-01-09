@@ -1,0 +1,11 @@
+Implement baseline models so the system runs end-to-end:
+- A dummy NoteDetector (simple contour-based or placeholder bbox)
+- A baseline DenomClassifier (simple CNN using PyTorch) trained on placeholder/synthetic data generator
+- A baseline AuthenticityScorer as patch-based CNN or embedding + one-class classifier (start simple)
+
+Include:
+- training script
+- eval script with metrics
+- model saving/loading
+- inference wrapper class
+- config-driven parameters

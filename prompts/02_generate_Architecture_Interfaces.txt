@@ -1,0 +1,8 @@
+Create the technical design for the repo:
+- Define modules and responsibilities.
+- Define Python interfaces (abstract classes) for: NoteDetector, DenomClassifier, AuthenticityScorer, QualityGate.
+- Define input/output dataclasses (FrameInput, DetectionResult, DenomResult, AuthScoreResult).
+- Define a unified inference pipeline that returns:
+  {denomination, confidence, authenticity_risk_score, reasons[], quality_warnings[]}
+
+Then implement the interfaces and dataclasses in code with docstrings and type hints.

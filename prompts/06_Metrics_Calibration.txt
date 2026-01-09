@@ -1,0 +1,7 @@
+Implement evaluation metrics:
+- Denomination: accuracy, top-k, confusion matrix
+- Authenticity: AUROC, PR-AUC, FPR at fixed TPR, calibration (ECE)
+- Condition-wise breakdown: lighting/blur/device
+
+Implement score calibration using temperature scaling or isotonic regression.
+Add threshold selection utilities and produce a report JSON.

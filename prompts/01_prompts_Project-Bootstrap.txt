@@ -1,0 +1,16 @@
+You are Cursor AI coding agent. Build a production-grade repository for:
+"Real-Time Currency Recognition & Counterfeit Detection" (mobile camera frames -> denomination -> authenticity risk score).
+
+Requirements:
+- Provide a complete repo structure with clean separation: mobile inference module (stubs), core CV pipeline, ML inference wrapper, backend optional, docs.
+- Use Python for training + evaluation; provide an on-device export path (ONNX -> TFLite/CoreML notes).
+- Enforce standards: type hints, docstrings, logging, config via YAML, dependency management, unit tests, pre-commit, linting (ruff/black), CI-ready.
+- Include example scripts to run: data ingestion, training, evaluation, export, demo inference on sample images/video.
+- Do NOT assume external data exists; create synthetic placeholders and clear TODOs for real datasets.
+
+Deliverables:
+1) Folder structure
+2) README with setup and commands
+3) Config templates
+4) Initial scaffolding code files with minimal working pipelines (even if dummy model first)
+5) Testing scaffold

@@ -1,0 +1,5 @@
+Create:
+- CLI demo: infer on image folder and video file, output JSON + annotated images
+- Optional FastAPI server (inference endpoint) with request/response schema
+- Logging + model version returned in responses
+- Minimal UI output in console with warnings and reasons

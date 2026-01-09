@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "currency-guard"
+version = "0.1.0"
+description = "Real-Time Currency Recognition & Counterfeit Detection (scaffold)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "Project Scaffold" }]
+dependencies = [
+  "numpy>=1.26",
+  "pillow>=10.0",
+  "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+onnx = [
+  "onnx>=1.15",
+  "onnxruntime>=1.17",
+]
+torch = [
+  "torch>=2.0",
+  "torchvision>=0.15",
+]
+backend = [
+  "fastapi>=0.110",
+  "pydantic>=2.6",
+  "python-multipart>=0.0.9",
+  "uvicorn>=0.27",
+]
+video = [
+  "opencv-python>=4.9",
+]
+dev = [
+  "black>=24.2",
+  "pre-commit>=3.6",
+  "pytest>=8.0",
+  "ruff>=0.4",
+]
+all = [
+  "currency-guard[onnx,torch,backend,video,dev]",
+]
+
+[project.scripts]
+currency-guard-api = "currency_guard.backend.app:run"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-select = ["I", "UP", "B", "SIM"]
+exclude = ["data", "artifacts", "runs"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["currency_guard"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/currency_guard"]
+

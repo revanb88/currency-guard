@@ -1,0 +1,2 @@
+"""Optional inference backend (FastAPI)."""
+

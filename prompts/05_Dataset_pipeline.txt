@@ -1,0 +1,10 @@
+Create a dataset module with:
+- folder convention:
+  data/raw/<currency>/<denom>/<auth|counterfeit>/<device>/<lighting>/*.jpg
+- dataloader that reads metadata from a CSV manifest
+- augmentation pipeline suitable for mobile captures
+- strict label schema validation
+
+Generate:
+- sample manifest generator
+- clear README section describing how to add real data

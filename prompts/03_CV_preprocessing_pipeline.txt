@@ -1,0 +1,8 @@
+Implement the CV preprocessing pipeline module:
+- best-frame selection (sharpness score using variance of Laplacian)
+- illumination normalization
+- perspective correction stub (with TODO hooks)
+- note alignment/orientation normalization stub
+- ROI crop from detector bbox
+
+Include unit tests for each utility using small generated numpy images.

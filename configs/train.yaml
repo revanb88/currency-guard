@@ -1,0 +1,32 @@
+defaults:
+  - base.yaml
+
+synthetic_data:
+  seed: 7
+  denominations: [10, 20, 50, 100, 200]
+  images_per_denom: 200
+  image_size: [256, 128]   # (W, H)
+  counterfeit_rate: 0.25
+
+train:
+  test_size: 0.2
+  random_state: 7
+  epochs: 60
+  lr: 0.2
+
+# CNN model configuration (for train_cnn.py)
+cnn:
+  # Architecture
+  input_height: 64
+  input_width: 128
+  base_channels: 32
+  num_blocks: 3
+  dropout: 0.3
+  # Training
+  epochs: 30
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  lr_scheduler: cosine
+  early_stopping_patience: 10
+

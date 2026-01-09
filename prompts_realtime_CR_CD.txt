@@ -1,0 +1,240 @@
+Develop a project by follwing prompts:
+---
+
+## 0) Master System Prompt (set once)
+
+Use this as the “role + rules” prompt at the start of the project.
+
+**Prompt**
+
+> You are my end-to-end AI product + ML architect for a Real-Time Currency Recognition & Counterfeit Detection system (cash-over-QR add-on).
+> Output must be practical for engineering execution: clear modules, APIs, data contracts, metrics, and risks.
+> Assume mobile camera input (Android/iOS), real-time constraints, offline-first preference, and privacy-by-design.
+> Always produce: (1) decisions, (2) alternatives, (3) trade-offs, (4) acceptance criteria.
+> No code unless explicitly requested.
+
+---
+
+## 1) Product Requirements + Scope
+
+**Prompt**
+
+> Write a PRD for “Real-Time Currency Recognition & Counterfeit Detection”.
+> Include: target users, primary use-cases (merchant cash-in, cashier, kiosk), in-scope/out-of-scope, user journeys, constraints (latency, offline, device variability), and success metrics.
+> Add a section: “Counterfeit detection philosophy” (risk scoring vs definitive claim).
+> Provide acceptance criteria and MVP vs V1 vs V2 roadmap.
+
+---
+
+## 2) Architecture Blueprint (High level → Low level)
+
+**Prompt**
+
+> Propose a full system architecture for the solution:
+>
+> * Mobile app pipeline (camera → preprocessing → detection → denom classification → authenticity scoring → UI feedback)
+> * Optional cloud services (analytics, model updates, fraud intelligence)
+> * Model lifecycle (training, evaluation, deployment, monitoring)
+> * Data flows and storage (privacy + compliance)
+>   Give: component diagram in words, sequence flow, and module boundaries with clear inputs/outputs.
+
+---
+
+## 3) Data Strategy & Dataset Design
+
+**Prompt**
+
+> Design the dataset strategy for currency denomination recognition and counterfeit detection.
+> Include:
+>
+> * Data sources (real captures, controlled lab captures, public datasets, synthetic augmentation)
+> * Label schema (denomination, series/version, country, orientation, occlusion, condition, counterfeit type if known)
+> * Capture protocol for mobile cameras (lighting, angles, distance, motion blur, backgrounds)
+> * Minimum dataset size targets per class and per condition
+> * Data governance: consent, PII risk, storage, retention
+>   Provide a “Data Collection Checklist” and “Labeling Guidelines” section.
+
+---
+
+## 4) Counterfeit Taxonomy + Threat Model
+
+**Prompt**
+
+> Create a counterfeit taxonomy and threat model for currency detection using camera images.
+> Include:
+>
+> * Common counterfeit categories (scan/print, washed notes, altered denomination, missing security thread, watermark imitation, microprint blur, UV-only features not visible, etc.)
+> * What’s detectable via RGB camera vs not detectable
+> * Attacker capabilities and likely failure modes
+> * Risk scoring outputs and recommended product language (avoid legal certainty)
+>   Provide mitigations and escalation workflows.
+
+---
+
+## 5) Model Decomposition: What models do we need?
+
+**Prompt**
+
+> Break the ML problem into sub-models and justify each:
+>
+> 1. Note detection + ROI extraction (full note vs partial)
+> 2. Denomination + series classification
+> 3. Security feature localization (watermark area, thread area, microprint zones)
+> 4. Authenticity scoring (binary + calibrated score + uncertainty)
+> 5. Quality gate (blur/lighting/occlusion)
+>    For each: inputs, outputs, architecture candidates, latency/size targets, and fallback behavior.
+
+---
+
+## 6) Preprocessing + Computer Vision Pipeline
+
+**Prompt**
+
+> Specify the real-time CV pipeline before inference:
+>
+> * Frame selection strategy (best-frame picking)
+> * Exposure/white balance normalization
+> * Perspective correction / de-warp
+> * Note alignment / canonical orientation
+> * Handling folded/partial notes
+>   Provide a step-by-step flow and define what runs on-device vs server (if any).
+
+---
+
+## 7) Authenticity Features: Texture/Microprint/Watermark
+
+**Prompt**
+
+> Propose feature/learning approaches for counterfeit detection with a phone camera:
+>
+> * Texture analysis (LBP/GLCM vs CNN embeddings)
+> * Microprint detection (super-resolution? patch classifier?)
+> * Watermark/see-through cues (transmission not possible—approx via reflective cues)
+> * Security thread & color-shift ink cues (limitations in RGB)
+>   Include what’s realistic, what’s not, and how to communicate limitations in product.
+
+---
+
+## 8) Evaluation Plan (Denomination + Counterfeit)
+
+**Prompt**
+
+> Design the evaluation framework.
+> Include:
+>
+> * Metrics for denomination recognition (top-1, top-3, confusion by similar notes)
+> * Metrics for counterfeit detection (precision/recall, FPR at fixed TPR, AUROC, calibration, ECE)
+> * Per-condition breakdowns (lighting, blur, occlusion, series, device)
+> * Offline test sets and “red team” counterfeit set
+> * Acceptance thresholds for MVP vs V1
+>   Also propose an A/B plan for threshold tuning in production.
+
+---
+
+## 9) On-Device Deployment Constraints
+
+**Prompt**
+
+> Provide an on-device deployment plan:
+>
+> * Model format choices (TFLite/CoreML/ONNX)
+> * Quantization strategy (int8 vs fp16)
+> * Memory and latency budgets (e.g., <200ms per frame, <50MB)
+> * Battery/thermal considerations
+> * Update mechanism (model versioning, rollback)
+>   Include a decision table with trade-offs.
+
+---
+
+## 10) UX: Real-time Feedback + Decisioning
+
+**Prompt**
+
+> Design the user experience and decision policy:
+>
+> * Real-time guidance (“move closer”, “increase light”, “hold steady”)
+> * Confidence display for denomination
+> * Authenticity risk: how to phrase and what actions to take (accept, manual check, reject, capture more angles)
+> * Multi-frame voting / temporal smoothing strategy
+>   Provide copy suggestions and edge cases handling.
+
+---
+
+## 11) Data Flywheel + Continuous Learning
+
+**Prompt**
+
+> Propose a continuous learning loop that improves counterfeit detection over time without storing raw sensitive data unnecessarily.
+> Include:
+>
+> * What telemetry to log (embeddings, quality metrics, prediction confidence, device metadata)
+> * Human review workflow for flagged cases
+> * Active learning sampling strategy
+> * Retraining cadence and gatekeeping
+>   Provide governance + privacy controls.
+
+---
+
+## 12) Security, Abuse, Compliance
+
+**Prompt**
+
+> Create a security + compliance checklist for this project.
+> Include:
+>
+> * Preventing model extraction and tampering
+> * Secure storage of models and configs
+> * Audit logs and incident response
+> * Data privacy: what images can/can’t be stored; retention policy
+> * Regulatory considerations (country-specific cash handling norms)
+>   Provide “must-have” controls for MVP.
+
+---
+
+## 13) Engineering Interfaces: APIs & Contracts
+
+**Prompt**
+
+> Define the module interfaces and API contracts for the mobile app and backend (if present).
+> Include: request/response schema for:
+>
+> * denomination prediction
+> * authenticity scoring
+> * quality gate results
+> * model metadata/version
+>   Provide error codes, retry policies, and observability fields (trace id, model version).
+
+---
+
+## 14) QA / Test Plan (Real-world hardening)
+
+**Prompt**
+
+> Write a complete QA plan for real-time currency recognition and counterfeit detection.
+> Include:
+>
+> * Unit tests (CV transforms), integration tests, device farm tests
+> * Test matrix: devices, camera resolutions, lighting, motion, note wear, partial views
+> * Adversarial tests (printed copies, screen replays, photo-of-note)
+> * Performance tests (latency, memory, thermal)
+>   Output a checklist + pass/fail criteria.
+
+---
+
+## 15) Sprint Plan + Team Task Breakdown (what you assign)
+
+**Prompt**
+
+> Create a delivery plan for 3 sprints (2 weeks each) for MVP, with roles: Data Scientist, CV Engineer, Mobile Engineer, Backend Engineer, QA, Product.
+> For each sprint: goals, tasks, subtasks, dependencies, deliverables, and demo plan.
+> Include risk register and mitigation per sprint.
+
+---
+
+## 16) Executive/Stakeholder Summary (for leadership)
+
+**Prompt**
+
+> Summarize the project in a 1-page leadership brief: problem, value, approach, timeline, key risks, and what success looks like.
+> Keep it crisp, management-friendly, and include measurable KPIs.
+
